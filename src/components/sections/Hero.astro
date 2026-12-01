@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import Robot from "@/components/ui/Robot.astro";
+import { heroFacts, images } from "@/data/content";
+import { site } from "@/data/site";
+---
+
+<section class="hero" data-hero>
+  <div class="wrap grid">
+    <div class="copy">
+      <span class="pill pill--yellow" data-hero-fade>Santiago de Surco · de 6 a 17 años</span>
+      <h1 data-hero-title>Aquí tus hijos arman <span class="mark">robots</span> de verdad.</h1>
+      <p class="lead" data-hero-fade>
+        Clases de robótica, electrónica y programación en grupos de 8. Cada alumno termina el nivel con un robot propio que se lleva a casa.
+      </p>
+      <div class="ctas" data-hero-fade>
+        <a href="#inscripcion" class="btn btn--blue">Clase de prueba gratis <Icon name="arrow" /></a>
+        <a href="#niveles" class="btn btn--line">Ver niveles por edad</a>
+      </div>
+      <ul class="facts">
+        {heroFacts.map((f) => (
+          <li data-hero-fact><span class="fi"><Icon name={f.icon} /></span>{f.text}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="visual" data-hero-visual>
+      <div class="photo" data-hero-photo>
+        <Image src={images.bloques} alt="Manos de un niño programando con bloques en una tablet junto a dos robots cubo" widths={[600, 900, 1200]} sizes="(max-width: 900px) 92vw, 46vw" loading="eager" fetchpriority="high" data-hero-img />
+      </div>
+
+      <div class="next" data-hero-card>
+        <b>Próximo inicio</b>
+        <span>Lunes 12 de enero · quedan 6 cupos</span>
+      </div>
+
+      <div class="buddy" data-hero-robot>
+        <p class="bubble" data-hero-bubble>¡Hola! Soy Tornillo.</p>
+        <Robot variant="hero" />
+      </div>
+
+      <div class="rating" data-hero-card>
+        <b>{site.rating.score}</b>
+        <span>de 5 · {site.rating.count} familias en Google</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding: 96px var(--pad) 40px; min-height: min(100svh, 940px); display: grid; align-items: center; }
+  .grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; width: 100%; }
+
+  h1 { font-size: clamp(2.6rem, 5.4vw, 5.1rem); margin: 18px 0 20px; max-width: 13ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; font-weight: 600; font-size: .95rem; }
+  .facts li { display: flex; align-items: center; gap: 10px; }
+  .fi { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--surface); border: var(--bw) solid var(--line); }
+  .fi :global(.icon) { width: 19px; height: 19px; }
+
+  .visual { position: relative; padding: 0 0 0 clamp(40px, 6vw, 90px); }
+  .photo { position: relative; aspect-ratio: 4 / 4.3; max-height: 72svh; border-radius: var(--r-lg); overflow: hidden; border: var(--bw) solid var(--line); background: var(--yellow); }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .buddy { position: absolute; left: -18px; bottom: -26px; width: clamp(140px, 15vw, 220px); }
+  .bubble { position: absolute; left: 62%; top: -38px; padding: 8px 14px; border-radius: 16px 16px 16px 4px; background: var(--surface); border: var(--bw) solid var(--line); font: 600 .88rem/1.2 var(--sans); white-space: nowrap; transform-origin: 0% 100%; }
+
+  .next, .rating { position: absolute; display: grid; gap: 2px; padding: 12px 16px; border-radius: 16px; background: var(--surface); border: var(--bw) solid var(--line); font-size: .85rem; }
+  .next { top: 20px; right: -14px; }
+  .next b { font-family: var(--display); font-size: .95rem; }
+  .next span { color: var(--ink-2); }
+  .rating { right: 22px; bottom: 22px; grid-template-columns: auto 1fr; align-items: center; gap: 10px; background: var(--yellow); color: #17171c; border-color: #17171c; max-width: 220px; }
+  .rating b { font: 800 1.9rem/1 var(--display); }
+  .rating span { line-height: 1.25; font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .hero { min-height: 0; padding-top: 92px; }
+    .grid { grid-template-columns: 1fr; }
+    .visual { padding-left: 0; margin-top: 10px; }
+    .photo { aspect-ratio: 4 / 3.4; }
+    .buddy { left: 8px; width: 118px; bottom: -18px; }
+    .next { right: 10px; top: 10px; }
+    .rating { right: 10px; bottom: 10px; max-width: 180px; }
+    .rating b { font-size: 1.5rem; }
+  }
+</style>

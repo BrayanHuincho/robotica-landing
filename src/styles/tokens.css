@@ -1,0 +1,58 @@
+/* Design tokens — única fuente de verdad para color, tipo y movimiento. */
+:root {
+  --bg: #f4f3ee;
+  --bg-2: #ebe9e1;
+  --surface: #ffffff;
+  --ink: #17171c;
+  --ink-2: #565760;
+  --line: #17171c;
+  --line-soft: #dcd9cf;
+
+  --yellow: #ffcf3f;
+  --yellow-soft: #fff0bf;
+  --blue: #2f5bff;
+  --blue-soft: #e0e7ff;
+  /* Texto azul sobre fondo claro u oscuro (AA). */
+  --blue-ink: #1f45e0;
+  --red: #ff5a3d;
+  --red-soft: #ffe2db;
+  /* Rojo para fondos con texto blanco: 4.9:1 (AA). El tomate claro queda para la ilustración. */
+  --red-strong: #cf3b20;
+  /* Texto secundario sobre azul o rojo fuerte. */
+  --on-color-2: #eef2ff;
+  --green: #1fb27a;
+
+  /* El robot siempre usa tinta oscura, en ambos temas. */
+  --r-ink: #17171c;
+  --stage: #eceef4;
+  --stage-line: #dde1eb;
+
+  --display: "Rubik", system-ui, sans-serif;
+  --sans: "Figtree", system-ui, sans-serif;
+
+  --pad: clamp(16px, 5vw, 72px);
+  --max: 1240px;
+  --section-y: clamp(56px, 6vw, 96px);
+  --r: 18px;
+  --r-lg: 28px;
+  --bw: 2px;
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #111217;
+  --bg-2: #171920;
+  --surface: #1c1e26;
+  --ink: #f3f1ea;
+  --ink-2: #a5a6b0;
+  --line: #3a3d4a;
+  --line-soft: #2a2d38;
+  --blue-ink: #a9baff;
+  --yellow-soft: #3a3217;
+  --blue-soft: #1e2650;
+  --red-soft: #3e2019;
+  --stage: #1a1d26;
+  --stage-line: #252937;
+}

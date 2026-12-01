@@ -1,0 +1,233 @@
+---
+/**
+ * Tornillo, el robot de Tuerca. Ilustración plana en SVG, sin degradados.
+ * Cada pieza vive en su posición final ("armado"); la vista explotada la aplica GSAP.
+ *  - data-piece  → grupo que se traslada
+ *  - .body       → grupo que gira (así la etiqueta no rota)
+ *  - .lbl        → etiqueta de la pieza (solo en la versión "build")
+ */
+interface Props {
+  variant?: "hero" | "build";
+  class?: string;
+}
+const { variant = "hero", class: className } = Astro.props;
+const build = variant === "build";
+
+const viewBox = build ? "-230 -130 860 760" : "36 6 328 500";
+
+// Etiquetas: posición en coordenadas del robot armado (viajan con su pieza).
+const labels: Record<string, { x: number; y: number; text: string }> = {
+  orugas: { x: 200, y: 400, text: "orugas + motores TT" },
+  chasis: { x: 200, y: 370, text: "chasis de MDF" },
+  torso: { x: 200, y: 202, text: "cuerpo" },
+  placa: { x: 200, y: 226, text: "placa Arduino" },
+  sensor: { x: 200, y: 326, text: "sensor ultrasónico" },
+  "servo-l": { x: 85, y: 212, text: "servo motor" },
+  "servo-r": { x: 315, y: 212, text: "servo motor" },
+  "brazo-l": { x: 76, y: 232, text: "brazo con pinza" },
+  cabeza: { x: 200, y: 50, text: "cabeza con pantalla" },
+  antena: { x: 200, y: -4, text: "antena con LED" },
+  cables: { x: 40, y: 124, text: "cables dupont" },
+  "screw-1": { x: 196, y: 240, text: "tornillos M3" },
+};
+const L = (id: string) => labels[id];
+const screws = [
+  { id: "screw-1", x: 120, y: 242 },
+  { id: "screw-2", x: 280, y: 242 },
+  { id: "screw-3", x: 120, y: 380 },
+  { id: "screw-4", x: 280, y: 380 },
+];
+const wheels = [140, 200, 260];
+---
+
+<svg class:list={["robot", `robot--${variant}`, className]} viewBox={viewBox} data-robot={variant} role="img" aria-label="Tornillo, un robot amarillo con orugas, brazos con pinza y una pantalla con ojos">
+  {build && (
+    <>
+      <defs>
+        <pattern id="mat-grid" width="40" height="40" patternUnits="userSpaceOnUse" x="-230" y="-130">
+          <path d="M40 0H0V40" fill="none" class="grid-line" />
+        </pattern>
+      </defs>
+      <rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#mat-grid)" class="grid-bg" />
+    </>
+  )}
+
+  <g data-robot-body>
+    <!-- Cables: del lado izquierdo de la cabeza hasta el servo -->
+    <g data-piece="cables">
+      <g class="body">
+        <path d="M92 148 C 40 150, 30 200, 70 236" class="cable" stroke="#ff5a3d" />
+        <path d="M92 160 C 52 164, 46 202, 80 236" class="cable" stroke="#2f5bff" />
+        <path d="M92 172 C 64 178, 62 206, 90 234" class="cable" stroke="#ffcf3f" />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("cables").x} ${L("cables").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("cables").text}</text></g>}
+    </g>
+
+    <!-- Orugas con tres ruedas -->
+    <g data-piece="orugas">
+      <g class="body">
+        <rect x="92" y="418" width="216" height="80" rx="40" fill="#2a2c35" class="o" />
+        <rect x="104" y="430" width="192" height="56" rx="28" fill="none" stroke="#5c606e" stroke-width="3" stroke-dasharray="7 9" />
+        {wheels.map((cx) => (
+          <g class="wheel" data-wheel>
+            <circle cx={cx} cy="458" r="22" fill="#c9ccd6" class="o" />
+            <path d={`M${cx - 14} 458H${cx + 14}M${cx} 444V472`} class="o" fill="none" />
+            <circle cx={cx} cy="458" r="7" fill="#ffcf3f" class="o" />
+          </g>
+        ))}
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("orugas").x} ${L("orugas").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("orugas").text}</text></g>}
+    </g>
+
+    <!-- Chasis de MDF -->
+    <g data-piece="chasis">
+      <g class="body">
+        <rect x="120" y="388" width="160" height="38" rx="8" fill="#e2b37a" class="o" />
+        <circle cx="138" cy="407" r="4" fill="#9b6c3a" />
+        <circle cx="262" cy="407" r="4" fill="#9b6c3a" />
+        <rect x="168" y="401" width="64" height="12" rx="6" fill="#c8945a" />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("chasis").x} ${L("chasis").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("chasis").text}</text></g>}
+    </g>
+
+    <!-- Cuerpo -->
+    <g data-piece="torso">
+      <g class="body">
+        <rect x="96" y="222" width="208" height="176" rx="30" fill="#ffcf3f" class="o" />
+        <path d="M112 392h176" stroke="#e0ad1c" stroke-width="6" stroke-linecap="round" />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("torso").x} ${L("torso").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("torso").text}</text></g>}
+    </g>
+
+    <!-- Placa Arduino -->
+    <g data-piece="placa">
+      <g class="body">
+        <rect x="134" y="246" width="132" height="86" rx="10" fill="#2f5bff" class="o" />
+        {Array.from({ length: 11 }, (_, i) => <rect x={150 + i * 9.4} y="252" width="5" height="8" rx="1" fill="#17171c" />)}
+        <rect x="142" y="292" width="22" height="28" rx="3" fill="#c9ccd6" class="o" />
+        <rect x="178" y="282" width="50" height="22" rx="3" fill="#17171c" />
+        {Array.from({ length: 6 }, (_, i) => <path d={`M${183 + i * 8} 278v4M${183 + i * 8} 304v4`} stroke="#c9ccd6" stroke-width="2" />)}
+        <circle cx="248" cy="316" r="6" fill="#8f95a3" class="o" data-led />
+        <rect x="178" y="314" width="34" height="5" rx="2.5" fill="#ffffff" opacity=".55" />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("placa").x} ${L("placa").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("placa").text}</text></g>}
+    </g>
+
+    <!-- Sensor ultrasónico -->
+    <g data-piece="sensor">
+      <g class="body">
+        <rect x="140" y="342" width="120" height="42" rx="10" fill="#2a2c35" class="o" />
+        <circle cx="170" cy="363" r="16" fill="#c9ccd6" class="o" />
+        <circle cx="170" cy="363" r="8" fill="#17171c" />
+        <circle cx="230" cy="363" r="16" fill="#c9ccd6" class="o" />
+        <circle cx="230" cy="363" r="8" fill="#17171c" />
+        <rect x="193" y="358" width="14" height="10" rx="2" fill="#c9ccd6" />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("sensor").x} ${L("sensor").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("sensor").text}</text></g>}
+    </g>
+
+    <!-- Tornillos -->
+    {screws.map((s) => (
+      <g data-piece={s.id}>
+        <g class="body screw">
+          <circle cx={s.x} cy={s.y} r="7.5" fill="#c9ccd6" class="o" />
+          <path d={`M${s.x - 4} ${s.y}H${s.x + 4}M${s.x} ${s.y - 4}V${s.y + 4}`} stroke="#17171c" stroke-width="2" stroke-linecap="round" />
+        </g>
+        {build && L(s.id) && <g class="lbl" transform={`translate(${L(s.id).x} ${L(s.id).y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L(s.id).text}</text></g>}
+      </g>
+    ))}
+
+    <!-- Brazo izquierdo -->
+    <g data-piece="brazo-l">
+      <g class="body">
+        <rect x="58" y="256" width="36" height="98" rx="18" fill="#ffffff" class="o" />
+        <rect x="60" y="346" width="32" height="28" rx="9" fill="#ff5a3d" class="o" />
+        <rect x="58" y="366" width="11" height="22" rx="5.5" fill="#ff5a3d" class="o" />
+        <rect x="83" y="366" width="11" height="22" rx="5.5" fill="#ff5a3d" class="o" />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("brazo-l").x} ${L("brazo-l").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("brazo-l").text}</text></g>}
+    </g>
+
+    <!-- Brazo derecho: el grupo data-wave gira desde el hombro para saludar -->
+    <g data-piece="brazo-r">
+      <g class="body">
+        <g data-wave>
+          <rect x="306" y="256" width="36" height="98" rx="18" fill="#ffffff" class="o" />
+          <rect x="308" y="346" width="32" height="28" rx="9" fill="#ff5a3d" class="o" />
+          <rect x="306" y="366" width="11" height="22" rx="5.5" fill="#ff5a3d" class="o" />
+          <rect x="331" y="366" width="11" height="22" rx="5.5" fill="#ff5a3d" class="o" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Servomotores (hombros) -->
+    <g data-piece="servo-l">
+      <g class="body">
+        <rect x="56" y="230" width="58" height="40" rx="10" fill="#2f5bff" class="o" />
+        <circle cx="76" cy="250" r="8" fill="#ffffff" class="o" />
+        <rect x="96" y="242" width="10" height="16" rx="3" fill="#17171c" opacity=".35" />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("servo-l").x} ${L("servo-l").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("servo-l").text}</text></g>}
+    </g>
+    <g data-piece="servo-r">
+      <g class="body">
+        <rect x="286" y="230" width="58" height="40" rx="10" fill="#2f5bff" class="o" />
+        <circle cx="324" cy="250" r="8" fill="#ffffff" class="o" />
+        <rect x="294" y="242" width="10" height="16" rx="3" fill="#17171c" opacity=".35" />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("servo-r").x} ${L("servo-r").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("servo-r").text}</text></g>}
+    </g>
+
+    <!-- Cabeza con pantalla y ojos -->
+    <g data-piece="cabeza">
+      <g class="body">
+        <rect x="176" y="204" width="48" height="24" rx="5" fill="#c9ccd6" class="o" />
+        <path d="M186 210v12M200 210v12M214 210v12" stroke="#17171c" stroke-width="2" stroke-linecap="round" opacity=".5" />
+        <rect x="88" y="116" width="24" height="54" rx="9" fill="#2f5bff" class="o" />
+        <rect x="288" y="116" width="24" height="54" rx="9" fill="#2f5bff" class="o" />
+        <rect x="104" y="70" width="192" height="140" rx="38" fill="#ffffff" class="o" />
+        <rect x="128" y="94" width="144" height="92" rx="24" fill="#20222b" />
+        <rect x="140" y="170" width="14" height="8" rx="4" fill="#ff5a3d" opacity=".85" data-cheek />
+        <rect x="246" y="170" width="14" height="8" rx="4" fill="#ff5a3d" opacity=".85" data-cheek />
+        <g data-eyes>
+          <g data-eye>
+            <circle cx="172" cy="136" r="18" fill="#ffcf3f" data-eye-white />
+            <g data-pupil><circle cx="172" cy="136" r="8" fill="#17171c" /><circle cx="175" cy="133" r="2.6" fill="#ffffff" /></g>
+          </g>
+          <g data-eye>
+            <circle cx="228" cy="136" r="18" fill="#ffcf3f" data-eye-white />
+            <g data-pupil><circle cx="228" cy="136" r="8" fill="#17171c" /><circle cx="231" cy="133" r="2.6" fill="#ffffff" /></g>
+          </g>
+        </g>
+        <path d="M186 166 Q200 178 214 166" fill="none" stroke="#ffcf3f" stroke-width="4" stroke-linecap="round" data-mouth />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("cabeza").x} ${L("cabeza").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("cabeza").text}</text></g>}
+    </g>
+
+    <!-- Antena -->
+    <g data-piece="antena">
+      <g class="body">
+        <path d="M200 66V36" class="o" fill="none" />
+        <rect x="186" y="62" width="28" height="12" rx="4" fill="#2f5bff" class="o" />
+        <circle cx="200" cy="28" r="12" fill="#ff5a3d" class="o" data-antenna />
+      </g>
+      {build && <g class="lbl" transform={`translate(${L("antena").x} ${L("antena").y})`}><rect class="lbl-bg" x="-60" y="-15" width="120" height="30" rx="15" /><text class="lbl-t">{L("antena").text}</text></g>}
+    </g>
+  </g>
+</svg>
+
+<style>
+  .robot { display: block; width: 100%; height: auto; overflow: visible; }
+  .robot :global(.o) {
+    stroke: var(--r-ink); stroke-width: var(--rsw, 2.5px); stroke-linejoin: round; stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .robot--hero { --rsw: 2px; }
+  .cable { fill: none; stroke-width: 5; stroke-linecap: round; }
+  .grid-line { stroke: var(--stage-line); stroke-width: 1.5; }
+  .grid-bg { pointer-events: none; }
+
+  .lbl-bg { fill: #ffffff; stroke: var(--r-ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+  .lbl-t { font: 600 15px var(--sans); fill: #17171c; text-anchor: middle; dominant-baseline: central; letter-spacing: .01em; }
+  [data-piece] .lbl { pointer-events: none; }
+</style>

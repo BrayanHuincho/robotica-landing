@@ -1,0 +1,147 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import { trialPerks } from "@/data/content";
+import { site } from "@/data/site";
+const ages = Array.from({ length: 12 }, (_, i) => i + 6);
+const slots = ["Tardes entre semana", "Sábado en la mañana", "Sábado en la tarde"];
+---
+
+<section class="section" id="inscripcion" data-signup>
+  <div class="wrap box">
+    <div class="intro">
+      <span class="pill">Clase de prueba gratis</span>
+      <h2 data-split>Ven un sábado y que lo arme con sus manos.</h2>
+      <ul class="perks">
+        {trialPerks.map((p) => <li><Icon name="check" />{p}</li>)}
+      </ul>
+      <div class="contact">
+        <span><Icon name="pin" />{site.address}</span>
+        <span><Icon name="chat" />WhatsApp {site.whatsapp}</span>
+        <span><Icon name="clock" />{site.hours}</span>
+      </div>
+    </div>
+
+    <form class="form" data-form novalidate>
+      <div class="form-body" data-form-body>
+        <h3>Reserva tu cupo</h3>
+        <p class="sub">Te confirmamos por WhatsApp en menos de 24 horas.</p>
+
+        <div class="row">
+          <label class="field">
+            <span>Tu nombre</span>
+            <input name="parent" type="text" autocomplete="name" placeholder="Ej. Patricia Valdivia" required />
+            <em class="err">Escribe tu nombre</em>
+          </label>
+          <label class="field">
+            <span>WhatsApp</span>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9XX XXX XXX" required pattern="[0-9 +]{9,15}" />
+            <em class="err">Un número de 9 dígitos</em>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Nombre de tu hijo o hija</span>
+          <input name="child" type="text" placeholder="Ej. Alessia" required />
+          <em class="err">¿Cómo se llama?</em>
+        </label>
+
+        <!-- Edad: grupo de radios con forma de fichas (sin desplegable nativo; flechas del teclado incluidas). -->
+        <fieldset class="field" data-age-group>
+          <legend>Edad <small>(años)</small></legend>
+          <div class="ages">
+            {ages.map((a) => (
+              <label class="age"><input type="radio" name="age" value={a} required /><span>{a}</span></label>
+            ))}
+          </div>
+          <p class="age-level" data-age-level aria-live="polite">Elige una edad y te decimos su nivel.</p>
+          <em class="err">Elige la edad</em>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>¿Qué horario te acomoda?</legend>
+          <div class="chips">
+            {slots.map((s, i) => (
+              <label class="chip"><input type="radio" name="slot" value={s} checked={i === 1} /><span>{s}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label class="check">
+          <input type="checkbox" name="consent" required />
+          <span>Acepto que Tuerca me contacte por WhatsApp para coordinar la clase.</span>
+        </label>
+
+        <button class="btn btn--blue submit" type="submit">Reservar clase gratis <Icon name="arrow" /></button>
+      </div>
+
+      <div class="done" data-form-done hidden>
+        <svg viewBox="0 0 80 80" class="done-ico" aria-hidden="true"><circle cx="40" cy="40" r="36" /><path d="m24 41 11 11 22-23" data-done-check /></svg>
+        <h3>¡Listo, <span data-done-name>gracias</span>!</h3>
+        <p>Te escribimos por WhatsApp para confirmar el día. Si es sábado, llega 10 minutos antes: el estacionamiento está en la puerta.</p>
+        <button type="button" class="btn btn--line btn--sm" data-form-reset>Inscribir a otro hijo</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .box { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .intro h2 { margin: 14px 0 20px; max-width: 14ch; }
+  .perks { list-style: none; display: grid; gap: 10px; font-weight: 600; }
+  .perks li { display: flex; gap: 10px; align-items: center; }
+  .perks :global(.icon) { width: 26px; height: 26px; padding: 4px; border-radius: 8px; background: var(--yellow); color: #17171c; stroke-width: 2.6; }
+  .contact { display: grid; gap: 10px; margin-top: 28px; padding-top: 22px; border-top: var(--bw) solid var(--line-soft); font-size: .9rem; font-weight: 600; color: var(--ink-2); }
+  .contact span { display: flex; align-items: center; gap: 8px; }
+  .contact :global(.icon) { width: 18px; height: 18px; color: var(--ink); }
+
+  .form { position: relative; padding: clamp(22px, 3vw, 36px); border-radius: var(--r-lg); background: var(--yellow); color: #17171c; border: var(--bw) solid #17171c; }
+  .form h3 { font-size: 1.8rem; }
+  .sub { margin: 4px 0 22px; font-weight: 500; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: grid; gap: 6px; margin-bottom: 14px; border: 0; min-width: 0; }
+  .field > span, legend { font-size: .85rem; font-weight: 700; }
+  legend { margin-bottom: 8px; }
+  legend small { font-weight: 500; }
+  input { width: 100%; padding: 13px 14px; border-radius: 12px; border: var(--bw) solid #17171c; background: #ffffff; color: #17171c; font-size: 1rem; transition: box-shadow .2s, border-color .2s; }
+  input:focus { outline: none; box-shadow: 0 0 0 3px var(--blue); }
+  .err { display: none; font-style: normal; font-size: .8rem; font-weight: 700; color: #8f1d06; }
+  .field.is-invalid input { border-color: #8f1d06; background: #fff3f0; }
+  .field.is-invalid .err { display: block; }
+
+  /* Edad: 12 fichas en dos filas de seis. */
+  .ages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .age { position: relative; }
+  .age input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; padding: 0; cursor: pointer; }
+  .age span { display: grid; place-items: center; height: 46px; border-radius: 12px; border: var(--bw) solid #17171c; background: #ffffff; font: 600 1.05rem/1 var(--display); pointer-events: none; transition: background-color .2s, color .2s; }
+  .age:hover span { background: #fff7dc; }
+  .age input:checked + span { background: #17171c; color: var(--yellow); }
+  .age input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .field.is-invalid .age span { border-color: #8f1d06; background: #fff3f0; }
+  .age-level { font-size: .85rem; font-weight: 600; margin-top: 2px; }
+  .age-level :global(b) { padding: 2px 8px; border-radius: 99px; background: #17171c; color: var(--yellow); font-weight: 700; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; width: 1px; }
+  .chip span { display: inline-block; padding: 9px 14px; border-radius: 99px; border: var(--bw) solid #17171c; background: #ffffff; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background-color .25s, color .25s; }
+  .chip input:checked + span { background: #17171c; color: var(--yellow); }
+  .chip input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  .check { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 20px; font-size: .88rem; font-weight: 500; cursor: pointer; }
+  .check input { width: 20px; height: 20px; flex: none; margin-top: 1px; padding: 0; accent-color: #17171c; }
+  .check.is-invalid span { color: #8f1d06; font-weight: 700; }
+  .submit { width: 100%; padding: 16px 24px; }
+
+  .done { text-align: center; padding: 30px 10px; display: grid; justify-items: center; gap: 12px; }
+  .done[hidden] { display: none; }
+  .done-ico { width: 84px; height: 84px; }
+  .done-ico circle { fill: #ffffff; stroke: #17171c; stroke-width: 2.5; }
+  .done-ico path { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .done p { max-width: 40ch; }
+
+  @media (max-width: 900px) { .box { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .ages { gap: 6px; }
+    .age span { height: 42px; font-size: .98rem; }
+  }
+</style>

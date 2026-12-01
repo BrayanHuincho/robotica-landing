@@ -1,0 +1,77 @@
+---
+import { levels, schedule } from "@/data/content";
+const names = Object.fromEntries(levels.map((l) => [l.id, l.name]));
+const seatsText = (n: number) => (n === 0 ? "Lleno · lista de espera" : n === 1 ? "Queda 1 cupo" : `Quedan ${n} cupos`);
+---
+
+<section class="section" id="horarios" data-schedule>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="pill pill--yellow">Horarios · enero a junio 2027</span>
+        <h2 data-split>Tardes entre semana y sábados.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Resaltar horarios por nivel">
+        <button class="is-active" data-sched-filter="all" aria-pressed="true">Todos</button>
+        {levels.map((l) => <button data-sched-filter={l.id} aria-pressed="false">{l.name} <span>{l.ages.replace(" años", "")}</span></button>)}
+      </div>
+    </div>
+
+    <div class="week">
+      {schedule.map((d) => (
+        <div class="day" data-day>
+          <h3><span class="long">{d.day}</span><span class="short">{d.short}</span></h3>
+          <div class="slots">
+            {d.slots.map((s) => (
+              <div class:list={["slot", `lv-${s.level}`, { "is-full": s.seats === 0 }]} data-slot data-level={s.level}>
+                <b>{s.time}</b>
+                <span class="lv">{names[s.level]}</span>
+                <small>{seatsText(s.seats)}</small>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="foot">Todas las clases son en nuestra sede de Surco. Si ningún horario te calza, escríbenos: abrimos grupos nuevos al juntar 5 alumnos.</p>
+  </div>
+</section>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filters button { padding: 9px 15px; border-radius: 99px; font-size: .88rem; font-weight: 600; border: var(--bw) solid var(--line-soft); background: var(--surface); transition: background-color .3s, border-color .3s, color .3s; }
+  .filters button span { opacity: .65; font-weight: 500; }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .week { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .day { display: flex; flex-direction: column; gap: 10px; }
+  .day h3 { font-size: 1rem; padding: 10px 12px; border-radius: 12px; background: var(--bg-2); text-align: center; }
+  .short { display: none; }
+  .slots { display: grid; gap: 10px; }
+  .slot { display: grid; gap: 3px; padding: 14px; border-radius: 16px; border: var(--bw) solid #17171c; color: #17171c; }
+  .slot b { font: 600 .98rem/1.2 var(--display); }
+  .slot .lv { font-size: .85rem; font-weight: 700; }
+  .slot small { font-size: .8rem; font-weight: 600; }
+  .lv-exploradores { background: var(--yellow); }
+  .lv-constructores { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .lv-ingenieros { background: var(--red-strong); color: #fff; border-color: var(--red-strong); }
+  /* Grupo lleno: tarjeta clara con borde punteado, texto legible y aviso en rojo. */
+  .slot.is-full { background: var(--surface); color: var(--ink); border: var(--bw) dashed var(--ink); }
+  .slot.is-full small { color: var(--red-strong); font-weight: 700; }
+  :global([data-theme="dark"]) .slot.is-full small { color: #ff9a85; }
+  .foot { margin-top: 22px; font-size: .9rem; color: var(--ink-2); }
+
+  @media (max-width: 1000px) {
+    .week { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .week { grid-template-columns: 1fr; gap: 8px; }
+    .day { display: grid; grid-template-columns: 56px 1fr; align-items: start; }
+    .day h3 { padding: 12px 6px; }
+    .long { display: none; }
+    .short { display: inline; }
+    .slots { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .slot { padding: 11px; }
+  }
+</style>

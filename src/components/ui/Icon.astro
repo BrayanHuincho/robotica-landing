@@ -1,0 +1,24 @@
+---
+/** Iconos de línea con trazo de 2 px, coherentes con la ilustración del robot. */
+interface Props { name: string; class?: string }
+const { name, class: className } = Astro.props;
+---
+<svg class:list={["icon", className]} viewBox="0 0 24 24" aria-hidden="true">
+  {name === "arrow" && <path d="M5 12h14M13 6l6 6-6 6" />}
+  {name === "group" && <><circle cx="9" cy="8" r="3.2" /><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16.5 14c2.4.1 4 1.6 4.5 4" /></>}
+  {name === "box" && <><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5Z" /><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9" /></>}
+  {name === "tag" && <><path d="M3 12.2V4h8.2l9.3 9.3-8.2 8.2Z" /><circle cx="7.5" cy="8.5" r="1.5" /></>}
+  {name === "check" && <path d="m5 12.5 4.2 4.2L19 7" />}
+  {name === "plus" && <path d="M12 5v14M5 12h14" />}
+  {name === "pin" && <><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></>}
+  {name === "clock" && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></>}
+  {name === "phone" && <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" />}
+  {name === "chat" && <path d="M4 5h16v11H9l-5 4Z" />}
+  {name === "sun" && <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" /></>}
+  {name === "moon" && <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />}
+  {name === "chevron-l" && <path d="m15 6-6 6 6 6" />}
+  {name === "chevron-r" && <path d="m9 6 6 6-6 6" />}
+</svg>
+<style>
+  .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+</style>

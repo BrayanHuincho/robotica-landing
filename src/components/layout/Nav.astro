@@ -1,0 +1,68 @@
+---
+import Logo from "@/components/ui/Logo.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { navLinks, site } from "@/data/site";
+---
+
+<header class="nav" data-nav>
+  <a href="#top" class="brand" aria-label="Tuerca, ir al inicio">
+    <Logo size={34} />
+    <b>{site.name}</b>
+  </a>
+
+  <nav class="links" aria-label="Principal">
+    {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+
+  <div class="actions">
+    <button class="theme" data-theme-toggle aria-label="Cambiar a modo oscuro">
+      <Icon name="moon" class="i-moon" />
+      <Icon name="sun" class="i-sun" />
+    </button>
+    <a href="#inscripcion" class="btn btn--blue btn--sm cta">Clase de prueba gratis</a>
+    <button class="burger" data-burger aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+  {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+  <a href="#inscripcion" class="menu-cta">Clase de prueba gratis</a>
+  <p>{site.address} · {site.phone}</p>
+</div>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--pad); border-bottom: var(--bw) solid transparent; transition: background-color .35s, border-color .35s; }
+  .nav:global(.is-solid) { background: var(--bg); border-color: var(--line-soft); }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand b { font: 700 1.55rem/1 var(--display); letter-spacing: -.04em; }
+
+  .links { display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: var(--surface); border: var(--bw) solid var(--line-soft); }
+  .links a { padding: 8px 14px; border-radius: 99px; font-size: .9rem; font-weight: 600; transition: background-color .25s, color .25s; }
+  .links a:hover { background: var(--yellow); color: #17171c; }
+
+  .actions { display: flex; align-items: center; gap: 10px; }
+  .theme { position: relative; width: 42px; height: 42px; border-radius: 50%; border: var(--bw) solid var(--line-soft); background: var(--surface); display: grid; place-items: center; transition: border-color .3s, rotate .5s var(--spring); }
+  .theme:hover { border-color: var(--ink); rotate: 20deg; }
+  .theme :global(.icon) { width: 19px; height: 19px; grid-area: 1 / 1; }
+  .theme :global(.i-sun) { display: none; }
+  :global([data-theme="dark"]) .theme :global(.i-sun) { display: block; }
+  :global([data-theme="dark"]) .theme :global(.i-moon) { display: none; }
+
+  .burger { display: none; position: relative; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); }
+  .burger span { position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: var(--bg); transition: translate .4s var(--ease), rotate .4s var(--ease); }
+  .burger span:first-child { top: 16px; }
+  .burger span:last-child { top: 24px; }
+  .burger[aria-expanded="true"] span:first-child { translate: 0 4px; rotate: 45deg; }
+  .burger[aria-expanded="true"] span:last-child { translate: 0 -4px; rotate: -45deg; }
+
+  .menu { position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 90px var(--pad) var(--pad); background: var(--yellow); color: #17171c; clip-path: circle(0% at calc(100% - 40px) 36px); visibility: hidden; }
+  .menu a { font: 700 2.3rem/1.2 var(--display); letter-spacing: -.03em; }
+  .menu .menu-cta { margin-top: 18px; align-self: start; padding: 12px 22px; border-radius: 99px; background: #17171c; color: var(--yellow); font-size: 1.1rem; }
+  .menu p { margin-top: 24px; font-size: .9rem; font-weight: 500; }
+
+  @media (max-width: 1180px) { .links { display: none; } .burger { display: block; } }
+  @media (max-width: 560px) { .cta { display: none; } }
+</style>

@@ -1,0 +1,67 @@
+---
+import Robot from "@/components/ui/Robot.astro";
+import { buildSteps } from "@/data/content";
+---
+
+<section class="assembly" id="armado" data-assembly aria-label="El robot se arma pieza por pieza">
+  <div class="inner">
+    <div class="copy">
+      <span class="pill">El robot del nivel Constructores</span>
+      <h2>Pieza por pieza, igual que en clase.</h2>
+
+      <div class="step" aria-live="polite">
+        <div class="step-top">
+          <span class="count"><b data-step-num>1</b> de {buildSteps.length}</span>
+          <span class="bar"><i data-step-bar></i></span>
+        </div>
+        <div class="step-body" data-step-body>
+          <h3 data-step-title>{buildSteps[0].title}</h3>
+          <p data-step-text>{buildSteps[0].text}</p>
+        </div>
+      </div>
+
+      <p class="hint" data-step-hint>Sigue bajando para armarlo</p>
+    </div>
+
+    <div class="stage" data-stage>
+      <Robot variant="build" />
+      <p class="say" data-say aria-hidden="true">¡Listo! Ahora prográmame.</p>
+    </div>
+  </div>
+
+  <script type="application/json" data-steps set:html={JSON.stringify(buildSteps)} />
+</section>
+
+<style>
+  .assembly { position: relative; padding: 0 var(--pad); background: var(--bg); }
+  .inner { max-width: var(--max); margin-inline: auto; height: 100svh; display: grid; grid-template-columns: minmax(300px, .8fr) 1.2fr; align-items: center; gap: clamp(24px, 4vw, 64px); padding: 84px 0 24px; }
+
+  h2 { margin: 14px 0 26px; max-width: 12ch; }
+  .step { padding: 20px 22px; border-radius: var(--r); background: var(--surface); border: var(--bw) solid var(--line); }
+  .step-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; font-size: .85rem; font-weight: 600; color: var(--ink-2); }
+  .count { white-space: nowrap; }
+  .count b { color: var(--ink); font-family: var(--display); }
+  .bar { flex: 1; height: 12px; border-radius: 99px; background: var(--surface); overflow: hidden; border: 2px solid var(--line); }
+  .bar i { display: block; height: 100%; width: 100%; background: var(--yellow); transform-origin: 0 50%; transform: scaleX(0); }
+  .step-body { min-height: 112px; }
+  .step-body h3 { font-size: 1.45rem; margin-bottom: 6px; }
+  .step-body p { color: var(--ink-2); font-size: .98rem; }
+  .hint { margin-top: 16px; font-size: .85rem; font-weight: 600; color: var(--ink-2); }
+
+  .stage { position: relative; height: 100%; max-height: 720px; border-radius: var(--r-lg); background: var(--stage); border: var(--bw) solid var(--line); overflow: hidden; display: grid; place-items: center; }
+  .stage :global(svg) { width: 100%; height: 100%; }
+  .say { position: absolute; top: 9%; left: 58%; padding: 10px 16px; border-radius: 18px 18px 18px 4px; background: var(--yellow); color: #17171c; border: var(--bw) solid #17171c; font: 600 .95rem/1.2 var(--sans); white-space: nowrap; transform-origin: 0% 100%; opacity: 0; pointer-events: none; }
+
+  @media (max-width: 900px) {
+    .inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: stretch; gap: 14px; padding: 76px 0 16px; }
+    h2 { font-size: 1.7rem; margin: 10px 0 12px; max-width: none; }
+    .step { padding: 14px 16px; }
+    .step-body { min-height: 96px; }
+    .step-body h3 { font-size: 1.15rem; }
+    .step-body p { font-size: .9rem; line-height: 1.45; }
+    .hint { display: none; }
+    .stage { max-height: none; min-height: 0; }
+    .stage :global(.lbl) { display: none; }
+    .say { top: 4%; left: auto; right: 12px; font-size: .82rem; padding: 8px 12px; }
+  }
+</style>

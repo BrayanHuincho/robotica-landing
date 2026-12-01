@@ -1,0 +1,44 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import { faqs } from "@/data/content";
+import { site } from "@/data/site";
+---
+
+<section class="section section--alt" id="faq" data-faq-section>
+  <div class="wrap grid">
+    <div class="intro">
+      <span class="pill pill--yellow">Preguntas frecuentes</span>
+      <h2 data-split>Lo que nos preguntan en la primera llamada.</h2>
+      <p>¿Otra duda? Escríbenos por WhatsApp al <a href={site.whatsappHref} target="_blank" rel="noopener">{site.whatsapp}</a>. Respondemos de lunes a sábado, en menos de una hora.</p>
+    </div>
+
+    <div class="list">
+      {faqs.map((f) => (
+        <details data-faq>
+          <summary><span>{f.question}</span><i class="tog"><Icon name="plus" /></i></summary>
+          <div class="body"><p>{f.answer}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .intro { position: sticky; top: 100px; }
+  .intro h2 { margin: 14px 0 16px; }
+  .intro p { color: var(--ink-2); max-width: 38ch; }
+  .intro a { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--yellow); }
+
+  .list { display: grid; gap: 10px; }
+  details { border-radius: var(--r); background: var(--surface); border: var(--bw) solid var(--line); overflow: hidden; }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; cursor: pointer; font: 600 1.06rem/1.35 var(--display); }
+  summary::-webkit-details-marker { display: none; }
+  .tog { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: #17171c; border: var(--bw) solid #17171c; transition: rotate .45s var(--spring), background-color .3s; }
+  .tog :global(.icon) { width: 18px; height: 18px; stroke-width: 2.6; }
+  details[open] .tog { rotate: 135deg; background: var(--surface); color: var(--ink); border-color: var(--ink); }
+  .body { overflow: hidden; }
+  .body p { padding: 0 20px 20px; color: var(--ink-2); max-width: 62ch; }
+
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .intro { position: static; } }
+</style>

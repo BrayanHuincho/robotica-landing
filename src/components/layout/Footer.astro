@@ -1,0 +1,73 @@
+---
+import Logo from "@/components/ui/Logo.astro";
+import { navLinks, site } from "@/data/site";
+const year = 2026;
+---
+
+<footer class="footer" data-footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="intro">
+        <a href="#top" class="brand"><Logo size={44} class="f-logo" /><b>{site.name}</b></a>
+        <p>Academia de robótica, electrónica y programación para niños y adolescentes de 6 a 17 años. Desde 2019 en Santiago de Surco.</p>
+        <a href="#inscripcion" class="btn btn--yellow">Agendar clase de prueba</a>
+      </div>
+
+      <div class="col">
+        <h3>Secciones</h3>
+        {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+
+      <div class="col">
+        <h3>Visítanos</h3>
+        <p>{site.address}<br />{site.reference}</p>
+        <p>{site.hours}</p>
+        <a href="https://maps.google.com/?q=Av.+Caminos+del+Inca+1450+Surco" target="_blank" rel="noopener">Ver en el mapa</a>
+      </div>
+
+      <div class="col">
+        <h3>Escríbenos</h3>
+        <a href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp {site.whatsapp}</a>
+        <a href={`tel:${site.phone.replace(/\D/g, "")}`}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="social">{site.social.map((s) => <a href={s.href}>{s.label}</a>)}</div>
+      </div>
+    </div>
+
+
+    <div class="bottom">
+      <span>© {year} {site.company.legalName} · RUC {site.company.ruc}</span>
+      <a href="#">Libro de reclamaciones</a>
+      <a href="#">Política de privacidad</a>
+      <a href="https://github.com/BrayanHuincho" target="_blank" rel="noopener" class="credit">Desarrollado por Brayan Huincho</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: #17171c; color: #f3f1ea; padding: clamp(56px, 6vw, 88px) var(--pad) 28px; overflow: hidden; }
+  .top { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; gap: 36px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .brand b { font: 700 2rem/1 var(--display); letter-spacing: -.04em; }
+  .footer :global(.f-logo) { color: #f3f1ea; }
+  .intro p { color: #b4b3ac; max-width: 36ch; margin-bottom: 22px; }
+  .footer .btn--yellow { border-color: var(--yellow); --fill: #ffffff; --fill-ink: #17171c; }
+  .col { display: flex; flex-direction: column; gap: 8px; font-size: .95rem; }
+  .col h3 { font: 600 .8rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); margin-bottom: 8px; }
+  .col p { color: #b4b3ac; }
+  .col a { align-self: start; transition: color .25s; }
+  .col a:hover { color: var(--yellow); }
+  .social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .social a { padding: 6px 12px; border-radius: 99px; border: 2px solid #3a3b44; font-size: .85rem; font-weight: 600; transition: border-color .25s, background-color .25s, color .25s; }
+  .social a:hover { background: var(--yellow); border-color: var(--yellow); color: #17171c; }
+
+
+  .bottom { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: clamp(36px, 4vw, 56px); padding-top: 20px; border-top: 2px solid #2c2d35; font-size: .82rem; color: #8f8e88; }
+  .bottom span { margin-right: auto; }
+  .bottom a { transition: color .25s; }
+  .bottom a:hover { color: var(--yellow); }
+  .credit { color: #c9c8c1; font-weight: 600; }
+
+  @media (max-width: 1000px) { .top { grid-template-columns: 1fr 1fr; } .intro { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .top { grid-template-columns: 1fr; } }
+</style>

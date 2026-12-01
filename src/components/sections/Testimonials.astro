@@ -1,0 +1,78 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import { testimonials } from "@/data/content";
+import { site } from "@/data/site";
+const initials = (n: string) => n.split(" ").map((p) => p[0]).slice(0, 2).join("");
+---
+
+<section class="section section--alt" id="familias" data-testimonials>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="pill pill--red">Lo que dicen las familias</span>
+        <h2 data-split>Papás y mamás que ya lo vieron funcionar.</h2>
+      </div>
+      <div class="side">
+        <p><b>{site.rating.score} de 5</b> en {site.rating.count} reseñas de Google.</p>
+        <div class="arrows">
+          <button data-t-prev aria-label="Testimonio anterior"><Icon name="chevron-l" /></button>
+          <button data-t-next aria-label="Siguiente testimonio"><Icon name="chevron-r" /></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="viewport" data-t-viewport>
+      <div class="track" data-t-track>
+        {testimonials.map((t) => (
+          <figure class:list={["card", `tone-${t.tone}`]} data-t-card>
+            <span class="level">{t.level}</span>
+            <blockquote>“{t.quote}”</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">{initials(t.author)}</span>
+              <span><b>{t.author}</b><small>{t.child}</small></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section { overflow: clip; }
+  .side { display: grid; gap: 14px; justify-items: end; }
+  .side p { color: var(--ink-2); }
+  .side b { color: var(--ink); }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: var(--bw) solid var(--ink); background: var(--surface); transition: background-color .3s, color .3s, scale .2s; }
+  .arrows button:hover { background: var(--ink); color: var(--bg); }
+  .arrows button:active { scale: .92; }
+
+  .viewport { overflow: visible; cursor: grab; touch-action: pan-y; }
+  .viewport:active { cursor: grabbing; }
+  .track { display: flex; gap: 18px; width: max-content; }
+  .card { width: min(390px, 84vw); padding: 26px; border-radius: var(--r-lg); border: var(--bw) solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 18px; user-select: none; }
+  .level { align-self: start; padding: 5px 11px; border-radius: 99px; font-size: .78rem; font-weight: 700; background: var(--bg-2); }
+  blockquote { font: 500 1.14rem/1.45 var(--display); letter-spacing: -.01em; }
+  figcaption { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+  figcaption b { display: block; }
+  figcaption small { color: var(--ink-2); font-size: .85rem; }
+  .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 700 .95rem var(--display); background: var(--yellow); color: #17171c; border: var(--bw) solid #17171c; flex: none; }
+
+  .tone-yellow { background: var(--yellow); color: #17171c; border-color: #17171c; }
+  .tone-yellow .level, .tone-yellow .avatar { background: #ffffff; }
+  .tone-yellow small { color: #4a4636; }
+  .tone-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .tone-blue .level { background: #ffffff; color: #1f45e0; }
+  .tone-blue small { color: var(--on-color-2); }
+  .tone-red { background: var(--red-strong); color: #fff; border-color: var(--red-strong); }
+  .tone-red .level, .tone-red .avatar { background: #ffffff; }
+  .tone-red small { color: #fff1ed; }
+  .tone-red .level { color: #a82f16; }
+
+  @media (max-width: 620px) {
+    .side { justify-items: start; }
+    .card { padding: 22px; }
+    blockquote { font-size: 1.05rem; }
+  }
+</style>

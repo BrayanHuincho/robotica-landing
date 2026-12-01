@@ -1,0 +1,22 @@
+---
+import { site } from "@/data/site";
+const letters = site.name.split("");
+---
+
+<div class="loader" data-loader aria-hidden="true">
+  <div class="mark">
+    <svg class="nut" viewBox="0 0 40 40" data-loader-icon>
+      <path d="M20 3.5 34.3 11.75v16.5L20 36.5 5.7 28.25v-16.5Z M20 13.5a6.5 6.5 0 1 0 0.001 0Z" fill="#ffffff" stroke="#17171c" stroke-width="2.4" stroke-linejoin="round" fill-rule="evenodd" />
+    </svg>
+    <span class="word">{letters.map((l) => <i data-loader-letter>{l}</i>)}</span>
+  </div>
+</div>
+
+<style>
+  .loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; align-content: center; gap: 14px; background: #ffcf3f; color: #17171c; }
+  .mark { display: flex; align-items: center; gap: 14px; }
+  .nut { width: 64px; height: 64px; }
+  .word { display: flex; overflow: hidden; font: 700 3.6rem/1.1 var(--display); letter-spacing: -.04em; }
+  .word i { display: inline-block; font-style: normal; }
+  .tag { font-weight: 600; font-size: .95rem; }
+</style>

@@ -1,0 +1,53 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import { plans } from "@/data/content";
+---
+
+<section class="section" id="precios" data-pricing>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="pill">Precios</span>
+        <h2 data-split>Lo que pagas cada mes.</h2>
+      </div>
+      <p>Matrícula única de S/ 120 que incluye el kit. Hermanos: 10% de descuento en la segunda mensualidad. Pagas con Yape, Plin, transferencia o tarjeta.</p>
+    </div>
+
+    <div class="grid">
+      {plans.map((p) => (
+        <article class:list={["plan", { "is-featured": p.featured }]} data-plan>
+          {p.featured && <span class="badge">El más elegido</span>}
+          <h3>{p.name}</h3>
+          <p class="note">{p.note}</p>
+          <div class="price"><span class="cur">S/</span><b data-price={p.price}>{p.price}</b><span class="per">{p.period}</span></div>
+          <ul>{p.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul>
+          <a href="#inscripcion" class:list={["btn", p.featured ? "btn--yellow" : "btn--line"]} data-plan-pick={p.name}>{p.cta}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 28px; border-radius: var(--r-lg); background: var(--surface); border: var(--bw) solid var(--line); }
+  .plan h3 { font-size: 1.6rem; }
+  .note { color: var(--ink-2); font-weight: 600; font-size: .92rem; }
+  .price { display: flex; align-items: baseline; gap: 6px; margin: 14px 0 18px; padding-bottom: 20px; border-bottom: var(--bw) solid var(--line-soft); }
+  .cur { font: 700 1.3rem var(--display); }
+  .price b { font: 800 3.6rem/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .per { color: var(--ink-2); font-weight: 600; }
+  ul { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; font-size: .95rem; }
+  li { display: flex; gap: 10px; align-items: flex-start; }
+  li :global(.icon) { width: 20px; height: 20px; margin-top: 2px; color: var(--blue-ink); stroke-width: 2.6; }
+  .plan .btn { margin-top: auto; }
+
+  .is-featured { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .is-featured .note, .is-featured .per { color: var(--on-color-2); }
+  .is-featured .price { border-color: #ffffff40; }
+  .is-featured li :global(.icon) { color: var(--yellow); }
+  .is-featured .btn--yellow { --fill: #ffffff; --fill-ink: #17171c; }
+  .badge { position: absolute; top: -14px; right: 22px; padding: 6px 12px; border-radius: 99px; background: var(--yellow); color: #17171c; border: var(--bw) solid #17171c; font-size: .8rem; font-weight: 700; }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; max-width: 520px; } }
+</style>
