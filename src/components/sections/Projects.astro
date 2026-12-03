@@ -21,7 +21,7 @@ import { levelLabels, projectFilters, projects } from "@/data/content";
       {projects.map((p) => (
         <article class:list={["card", `lv-${p.level}`]} data-project data-level={p.level}>
           <div class="img">
-            <Image src={p.image} alt={p.alt} widths={[400, 700]} sizes="(max-width: 620px) 92vw, (max-width: 1000px) 46vw, 30vw" />
+            <Image src={p.image} alt={p.alt} widths={[320, 400, 700]} sizes="(max-width: 620px) 92vw, (max-width: 1000px) 46vw, 30vw" format="webp" quality={75} />
             <span class="age">{levelLabels[p.level]} años</span>
           </div>
           <div class="txt">

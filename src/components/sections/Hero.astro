@@ -27,7 +27,7 @@ import { site } from "@/data/site";
 
     <div class="visual" data-hero-visual>
       <div class="photo" data-hero-photo>
-        <Image src={images.bloques} alt="Manos de un niño programando con bloques en una tablet junto a dos robots cubo" widths={[600, 900, 1200]} sizes="(max-width: 900px) 92vw, 46vw" loading="eager" fetchpriority="high" data-hero-img />
+        <Image src={images.bloques} alt="Manos de un niño programando con bloques en una tablet junto a dos robots cubo" widths={[320, 600, 900, 1200]} sizes="(max-width: 900px) 92vw, 46vw" loading="eager" fetchpriority="high" data-hero-img format="webp" quality={75} />
       </div>
 
       <div class="next" data-hero-card>
@@ -84,4 +84,5 @@ import { site } from "@/data/site";
     .rating { right: 10px; bottom: 10px; max-width: 180px; }
     .rating b { font-size: 1.5rem; }
   }
+  @media (max-width: 380px) { .next { left: 10px; right: 10px; } .bubble { left: 30%; font-size: .76rem; } .rating { max-width: 150px; padding: 10px; } }
 </style>

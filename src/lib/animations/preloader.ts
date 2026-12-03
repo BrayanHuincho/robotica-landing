@@ -12,7 +12,7 @@ export function runPreloader(reduce: boolean, onReveal?: () => void): Promise<vo
     document.body.classList.remove("is-loading");
   };
 
-  if (!loader || !icon || reduce) {
+  if (!loader || !icon || reduce || window.matchMedia("(pointer: coarse)").matches) {
     finish();
     onReveal?.();
     return Promise.resolve();
