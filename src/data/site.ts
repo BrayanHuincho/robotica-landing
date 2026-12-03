@@ -6,7 +6,7 @@ export const site = {
   title: "Tuerca · Academia de robótica para niños y adolescentes en Surco",
   description:
     "Clases de robótica, electrónica y programación para niños de 6 a 17 años en Santiago de Surco. Grupos de 8, kit incluido. Agenda una clase de prueba gratis.",
-  url: "https://tuerca.pe",
+  url: "https://robotica-landing.vercel.app",
   phone: "(01) 271 4480",
   whatsapp: "+51 954 318 207",
   whatsappHref: "https://wa.me/51954318207",
