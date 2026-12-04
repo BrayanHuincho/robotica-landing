@@ -14,7 +14,7 @@ import { site } from "@/data/site";
 
     <div class="list">
       {faqs.map((f) => (
-        <details data-faq>
+        <details data-faq name="preguntas-robotica">
           <summary><span>{f.question}</span><i class="tog"><Icon name="plus" /></i></summary>
           <div class="body"><p>{f.answer}</p></div>
         </details>
